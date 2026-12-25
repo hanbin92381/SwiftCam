@@ -1,0 +1,84 @@
+# SyncMotion adapter-only Stage 1 on the 1.3B chunkwise causal AR model.
+swiftcam_stage1: true
+dataset_type: syncmotion
+
+generator_ckpt: checkpoints/chunkwise/ar_diffusion.pt
+swiftcam_checkpoint: ../models/train/SwiftCam-SyncMotion-1.3B/<timestamp>/checkpoints/step10000.ckpt
+swiftcam_resume_ckpt: ""
+swiftcam_repo: ..
+
+datasets:
+  - data_path: ../datasets/SyncMotion
+    metadata_file_name: manifest.csv
+    repeat: 1
+# Top-level fields are also consumed by the shared data setup.
+data_path: ../datasets/SyncMotion
+metadata_file_name: manifest.csv
+base_model_tag: ""
+translation_scale: 10.0
+
+camera_reference_mode: per_frame
+rope_type: fbank_patch_prope
+fbank_pairs: 16
+fbank_apply_vo: true
+
+generator_fsdp_wrap_strategy: size
+text_encoder_fsdp_wrap_strategy: size
+sharding_strategy: full
+mixed_precision: true
+gradient_checkpointing: true
+
+trainer: diffusion
+causal: true
+teacher_forcing: true
+num_frame_per_block: 3
+independent_first_frame: false
+same_step_across_blocks: true
+last_step_only: false
+context_noise: 0
+noise_augmentation_max_timestep: 0
+
+num_train_timestep: 1000
+timestep_shift: 5.0
+guidance_scale: 3.0
+denoising_loss_type: flow
+warp_denoising_step: false
+ts_schedule: false
+model_kwargs:
+  model_name: Wan2.1-T2V-1.3B
+  model_path: wan_models/Wan2.1-T2V-1.3B
+  timestep_shift: 5.0
+
+batch_size: 1
+lr: 2.0e-06
+beta1: 0.0
+beta2: 0.999
+weight_decay: 0.01
+max_steps: 5000
+log_iters: 1000
+print_interval: 10
+gc_interval: 100
+ema_weight: 0.0
+ema_start_step: 2000000000
+
+load_raw_video: false
+image_or_video_shape: [1, 21, 16, 60, 104]
+num_training_frames: 21
+i2v: false
+height: 480
+width: 832
+num_frames: 81
+
+seed: 0
+sampler_seed: 42
+wandb_host: https://api.wandb.ai
+wandb_key: ""
+wandb_entity: ""
+wandb_project: swiftcam-causal-stage1-syncmotion
+
+eval_interval: 0
+ckpt_step: 0
+prompt_name: MovieGenVideoBench
+prompt_path: prompts/MovieGenVideoBench.txt
+eval_first_n: 0
+num_samples: 1

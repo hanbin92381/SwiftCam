@@ -1,0 +1,8 @@
+# Base environment only. Install the Python packages in ../README.md#environment.
+name: swiftcam
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - ffmpeg
+  - pip

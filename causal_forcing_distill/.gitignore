@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+
+# Downloaded weights and local experiment artifacts.
+checkpoints/
+wan_models/*
+!wan_models/README.md
+logs/
+output/
+tmp/
+wandb/
+
